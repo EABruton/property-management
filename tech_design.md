@@ -5,6 +5,12 @@
     - [[#Agency Page]]
     - [[#Property Search]]
     - [[#Property Details]]
+    - [[#Signup Page]]
+    - [[#Login Page]]
+    - [[#Create Property Page]]
+    - [[#Edit Property Page]]
+    - [[#Create Agency Page]]
+    - [[#Edit Agency Page]]
 - [[#Components]]
     - [[#Navbar]]
     - [[#NavbarLink]]
@@ -15,7 +21,9 @@
     - [[#PropertyCard]]
     - [[#PropertyGallery]]
     - [[#Hero]]
+- [[#Authorization]]
 - [[#Endpoints]]
+- [[#Future Feature Roadmap]]
 
 ## Models
 
@@ -76,21 +84,19 @@ _property_: many-to-many foreign key to Property
 Components:
 - [[#Navbar]]
 - [[#Hero]]
+- [[#PropertiesContainer]]
 
 Other:
 - description (agency.about)
 
 This is the page where visitors can read about the agency.
 
-Rather than display a grid of properties, provide a link
-with a query string set to allow to filter by agency?
-
 The description will just be a block of text at the bottom of the page.
 
 Primary & secondary brand colors (agency.primary_bg_color,
 agency.primary_text_color, etc.) will alter the color of the navbar and hero.
 
-Endpoint called: `GET /agencies/{id}`
+Endpoints called: `GET /agencies/{id}`
 
 ### Property Search
 
@@ -128,6 +134,74 @@ Below the gallery is all of the info about the property (description, contact, e
 
 Endpoint called: `GET /properties/{id}`
 
+### Signup Page
+
+Components:
+- [[#Navbar]]
+
+Other:
+- signup form
+
+Endpoint called: `POST /accounts/signup`
+
+### Login Page
+
+Components:
+- [[#Navbar]]
+
+Other:
+- login form
+
+Endpoint called: `POST /accounts/login`
+
+### Create Property Page
+
+Components:
+- [[#Navbar]]
+
+Other:
+- create property form
+
+Endpoint called: `POST /properties`
+
+### Edit Property Page
+
+Components:
+- [[#Navbar]]
+
+Other:
+- edit property form
+- delete property option
+
+Endpoints called: 
+- `GET /properties/{id}`
+- `PATCH /properties/{id}`
+- `DELETE /properties/{id}`
+
+### Create Agency Page
+
+Components:
+- [[#Navbar]]
+
+Other:
+- create agency form
+
+Endpoint called: `POST /agencies`
+
+### Edit Agency Page
+
+Components:
+- [[#Navbar]]
+
+Other:
+- edit agency form
+- delete agency option
+
+Endpoints called: 
+- `GET /agencies/{id}`
+- `PATCH /agencies/{id}`
+- `DELETE /agencies/{id}`
+
 ## Components
 
 ### Navbar
@@ -146,7 +220,17 @@ Endpoint called: `GET /properties/{id}`
 
 ### PropertiesFilter
 
+- [[#PropertySearchbar]]
 - [[#PropertyFilterOption]]
+
+### PropertySearchbar
+
+- search text
+- searchbar input
+- execute search button
+
+Will call the endpoint for `GET /properties`, adding a query string based on the
+user's search content.
 
 ### PropertyFilterOption
 
@@ -193,20 +277,29 @@ Idea for this is the company's name, followed by tagline.
 The image is either the entire background or it's a two-column split with text
 on the left and image on the right.
 
+## Authorization
+
+Authorization will be basic auth to keep things straightforward.
+
 ## Endpoints
 
 All of the below endpoints are prefixed with an `/api/v1`. 
 
-| HTTP Method & Path            | Protected (Requires login) | Response Code & Content                               | Description                               |
-| ----------------------------- | -------------------------- | ----------------------------------------------------- | ----------------------------------------- |
-| GET /agencies/{id}            | No                         | 200<br>Single agency's data                           | Fetches information about a given agency. |
-| POST /agencies ^create-agency | Yes                        | 201                                                   | Create an agency                          |
-| PATCH /agencies/{id}          | Yes                        | 202                                                   | Updates an agency                         |
-| DELETE /agencies/{id}         | Yes                        | 204<br>                                               | Deletes an agency                         |
-| GET /properties               | No                         | 200<br>A list of properties matching query parameters |                                           |
-| GET /properties/{id}          | No                         | 200<br>A single property's details                    |                                           |
-| POST /properties              | Yes                        | 201                                                   | Create a property                         |
-| PATCH /properties/{id}        | Yes                        | 202                                                   | Updates a property                        |
-| DELETE /properties/{id}       | Yes                        | 204                                                   | Deletes a property                        |
-| POST /accounts/login          |                            | 202                                                   | Logs an agency admin in                   |
-| POST /accounts/signup         |                            | 201                                                   | Creates an agency admin                   |
+| HTTP Method & Path      | Protected (Requires login) | Response Code & Content                               | Description                                                            |
+| ----------------------- | -------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------- |
+| GET /agencies/{id}      | No                         | 200<br>Single agency's data                           | Fetches information about a given agency (also fetches its properties) |
+| POST /agencies          | Yes                        | 201                                                   | Create an agency                                                       |
+| PATCH /agencies/{id}    | Yes                        | 202                                                   | Updates an agency                                                      |
+| DELETE /agencies/{id}   | Yes                        | 204<br>                                               | Deletes an agency                                                      |
+| GET /properties         | No                         | 200<br>A list of properties matching query parameters |                                                                        |
+| GET /properties/{id}    | No                         | 200<br>A single property's details                    |                                                                        |
+| POST /properties        | Yes                        | 201                                                   | Create a property                                                      |
+| PATCH /properties/{id}  | Yes                        | 202                                                   | Updates a property                                                     |
+| DELETE /properties/{id} | Yes                        | 204                                                   | Deletes a property                                                     |
+| POST /accounts/login    |                            | 202                                                   | Logs an agency admin in                                                |
+| POST /accounts/signup   |                            | 201                                                   | Creates an agency admin                                                |
+
+## Future Feature Roadmap
+
+- Allowing multiple agents per Agency (with supported RBAC)
+- Change password / forgot password functionality
