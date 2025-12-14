@@ -1,0 +1,43 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Environment variables (Critical for security)
+.env
+.env.*
+!.env.example
+
+# Databases (if using SQLite for local dev)
+*.db
+*.sqlite3
+
+# Logs and Coverage
+*.log
+logs/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE/Editor specific
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# FastAPI/Uvicorn specific
+*.pid
+
+poetry.lock
